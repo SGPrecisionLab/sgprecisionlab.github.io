@@ -2,212 +2,413 @@
 <html lang="it">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SGPrecisionLab | Accessori Tiro Dinamico & Stampa 3D Tecnica</title>
-    <link rel="preconnect" href="https://googleapis.com">
-    <link rel="preconnect" href="https://gstatic.com" crossorigin>
-    <link href="https://googleapis.com" rel="stylesheet">
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        html {
-            scroll-behavior: smooth;
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-        }
-        body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-            background-color: #f4f5f7;
-            color: #181a1f;
-            line-height: 1.65;
-        }
-        h1, h2, h3, .brand-text, .btn, .card-badge, .feat-item strong {
-            font-family: 'Chakra Petch', sans-serif;
-            font-weight: 700;
-            letter-spacing: 0.3px;
-        }
-        .top-bar { background: #0d0e11; color: #d1d5db; text-align: center; font-size: 0.78rem; padding: 0.45rem 5%; font-weight: 500; letter-spacing: 0.5px; }
-        header {
-            position: sticky; top: 0; width: 100%; z-index: 1000;
-            background: #ffffff; border-bottom: 1px solid #e2e5ea;
-            padding: 0.85rem 6%; display: flex; justify-content: space-between; align-items: center;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.03);
-        }
-        .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: #111315; }
-        .brand img { height: 48px; width: auto; object-fit: contain; }
-        .brand-text { font-size: 1.6rem; font-weight: 700; letter-spacing: 0; }
-        .brand-text span { color: #b69252; }
-        nav a { color: #181a1f; text-decoration: none; margin-left: 1.8rem; font-size: 0.88rem; font-weight: 600; text-transform: uppercase; transition: 0.2s; }
-        nav a:hover { color: #b69252; }
-        .hero {
-            background: radial-gradient(circle at center, #1c1f24 0%, #0f1114 85%);
-            color: #ffffff;
-            padding: 5.5rem 6%; text-align: center;
-            border-bottom: 4px solid #b69252;
-        }
-        .hero-inner { max-width: 820px; margin: 0 auto; }
-        .hero-logo { max-width: 300px; width: 75%; height: auto; margin: 0 auto 1.8rem; display: block; filter: drop-shadow(0 10px 25px rgba(0,0,0,0.6)); }
-        .tag { display: inline-block; background: rgba(182, 146, 82, 0.16); border: 1px solid #b69252; color: #dfc084; padding: 0.3rem 1rem; font-size: 0.76rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px; border-radius: 3px; margin-bottom: 1.2rem; }
-        .hero h1 { font-size: 3rem; font-weight: 700; line-height: 1.12; margin-bottom: 1.2rem; }
-        .hero p { font-size: 1.08rem; color: #b8bec7; max-width: 660px; margin: 0 auto 2rem; }
-        .btn { display: inline-block; background: #b69252; color: #ffffff; padding: 0.95rem 2.3rem; font-weight: 700; font-size: 1.02rem; text-transform: uppercase; text-decoration: none; border-radius: 4px; border: none; cursor: pointer; transition: 0.25s; box-shadow: 0 4px 14px rgba(182, 146, 82, 0.3); }
-        .btn:hover { background: #9e7c40; transform: translateY(-2px); }
-        .features-strip { background: #ffffff; border-bottom: 1px solid #e2e5ea; padding: 1.5rem 6%; }
-        .features-grid { max-width: 1150px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; text-align: center; }
-        .feat-item strong { display: block; font-size: 1.1rem; color: #111315; text-transform: uppercase; }
-        .feat-item span { font-size: 0.85rem; color: #6b7280; }
-        section { padding: 4.5rem 6%; max-width: 1150px; margin: 0 auto; }
-        .sec-title { margin-bottom: 2.5rem; border-left: 4px solid #b69252; padding-left: 1rem; }
-        .sec-title span { font-size: 0.8rem; font-weight: 700; color: #b69252; text-transform: uppercase; letter-spacing: 1.2px; display: block; }
-        .sec-title h2 { font-size: 2.25rem; font-weight: 700; color: #111315; text-transform: uppercase; }
-        .white-box { background: #ffffff; border: 1px solid #e2e5ea; padding: 2.5rem; border-radius: 6px; box-shadow: 0 2px 10px rgba(0,0,0,0.02); }
-        .white-box p + p { margin-top: 1.1rem; }
-        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
-        .card { background: #ffffff; border: 1px solid #e2e5ea; padding: 2rem; border-radius: 6px; transition: 0.25s; }
-        .card:hover { border-color: #b69252; box-shadow: 0 8px 22px rgba(0,0,0,0.05); transform: translateY(-2px); }
-        .card-badge { display: inline-block; background: rgba(182, 146, 82, 0.12); color: #9c7a3e; font-size: 0.85rem; padding: 0.25rem 0.75rem; border-radius: 3px; margin-bottom: 0.8rem; text-transform: uppercase; }
-        .card h3 { font-size: 1.35rem; font-weight: 700; margin-bottom: 0.7rem; color: #111315; }
-        .card p { color: #4b5563; font-size: 0.95rem; }
-        .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2.5rem; align-items: start; }
-        .channel-card { display: flex; align-items: center; gap: 14px; padding: 1rem 1.2rem; background: #f9fafb; border: 1px solid #e2e5ea; border-radius: 6px; text-decoration: none; color: #111315; margin-top: 0.9rem; transition: 0.25s; }
-        .channel-card:hover { border-color: #b69252; background: #ffffff; transform: translateX(4px); box-shadow: 0 4px 12px rgba(0,0,0,0.04); }
-        .channel-icon { width: 38px; height: 38px; border-radius: 6px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; background: #ffffff; border: 1px solid #e5e7eb; }
-        .channel-icon svg { width: 20px; height: 20px; }
-        .channel-info strong { display: block; font-size: 0.95rem; color: #111315; }
-        .channel-info span { display: block; font-size: 0.82rem; color: #6b7280; }
-        form { display: flex; flex-direction: column; gap: 0.95rem; background: #f9fafb; padding: 1.8rem; border-radius: 6px; border: 1px solid #e2e5ea; }
-        input, textarea { width: 100%; padding: 0.9rem; background: #ffffff; border: 1px solid #d1d5db; color: #111315; border-radius: 4px; font-family: inherit; }
-        input:focus, textarea:focus { outline: none; border-color: #b69252; }
-        footer { background: #111315; color: #9ca3af; text-align: center; padding: 3rem 6%; font-size: 0.85rem; margin-top: 3rem; border-top: 3px solid #b69252; }
-        @media (max-width: 768px) { .hero h1 { font-size: 2.1rem; } nav { display: none; } }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SGPrecisionLab | Accessori per tiro dinamico, ricarica e lunga distanza</title>
+    <meta name="description" content="SGPrecisionLab progetta in CAD 3D e produce con stampa 3D tecnica accessori per tiro sportivo, IPSC, ricarica e lunga distanza. Polimeri ad alte prestazioni, test al poligono, Made in Italy.">
+    <link rel="canonical" href="https://www.sgprecisionlab.it/">
+    <meta name="theme-color" content="#0a0b0d">
+
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="it_IT">
+    <meta property="og:site_name" content="SGPrecisionLab">
+    <meta property="og:title" content="SGPrecisionLab | Accessori per tiro dinamico, ricarica e lunga distanza">
+    <meta property="og:description" content="Componenti progettati in CAD 3D, stampati con polimeri tecnici e testati al poligono. Per tiratori sportivi, armerie e aziende.">
+    <meta property="og:url" content="https://www.sgprecisionlab.it/">
+    <meta property="og:image" content="https://www.sgprecisionlab.it/assets/img/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+    <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+
+    <link rel="preload" href="/assets/fonts/chakra-petch-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <script>document.documentElement.classList.add('js');</script>
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Organization",
+                "@id": "https://www.sgprecisionlab.it/#org",
+                "name": "SGPrecisionLab",
+                "url": "https://www.sgprecisionlab.it/",
+                "logo": "https://www.sgprecisionlab.it/assets/img/icon-512.png",
+                "image": "https://www.sgprecisionlab.it/assets/img/og.png",
+                "description": "Progettazione CAD 3D e stampa 3D tecnica di accessori per tiro sportivo, IPSC, ricarica e lunga distanza.",
+                "email": "sgprecisionlab@gmail.com",
+                "vatID": "IT04401110244",
+                "areaServed": "IT",
+                "sameAs": [
+                    "https://www.instagram.com/sgprecisionlab/",
+                    "https://www.facebook.com/sgprecisionlab"
+                ]
+            },
+            {
+                "@type": "WebSite",
+                "@id": "https://www.sgprecisionlab.it/#website",
+                "url": "https://www.sgprecisionlab.it/",
+                "name": "SGPrecisionLab",
+                "inLanguage": "it-IT",
+                "publisher": { "@id": "https://www.sgprecisionlab.it/#org" }
+            },
+            {
+                "@type": "FAQPage",
+                "mainEntity": [
+                    {
+                        "@type": "Question",
+                        "name": "Quando saranno disponibili i prodotti?",
+                        "acceptedAnswer": { "@type": "Answer", "text": "L'avvio della produzione è previsto per l'inizio del 2027. Fino ad allora puoi seguire prototipi e test sui nostri canali social, oppure scriverci per restare aggiornato." }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Posso richiedere un accessorio su misura?",
+                        "acceptedAnswer": { "@type": "Answer", "text": "Sì. Descrivi la tua esigenza dal modulo contatti o via e-mail: valutiamo la fattibilità e ti rispondiamo con una proposta." }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Lavorate anche con armerie e aziende?",
+                        "acceptedAnswer": { "@type": "Answer", "text": "Sì. Sviluppiamo prototipi, piccole serie produttive e soluzioni tecniche personalizzate per armerie, preparatori e realtà del settore." }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Con quali materiali sono realizzati gli accessori?",
+                        "acceptedAnswer": { "@type": "Answer", "text": "Con polimeri tecnici ad alte prestazioni, selezionati in base alle sollecitazioni meccaniche e termiche che il componente deve sopportare." }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Come vengono testati?",
+                        "acceptedAnswer": { "@type": "Answer", "text": "Ogni prototipo viene provato direttamente al poligono e sul campo di gara prima di passare alla produzione finale." }
+                    }
+                ]
+            }
+        ]
+    }
+    </script>
 </head>
 <body>
-    <div class="top-bar">Progettazione CAD 3D &amp; Stampa 3D Tecnica per il Tiro Dinamico Sportivo</div>
+    <a class="skip" href="#contenuto">Vai al contenuto</a>
 
-    <header>
-        <a href="#" class="brand">
-            <img src="logo.png" alt="Logo" onerror="this.style.display='none'">
-            <span class="brand-text">SG<span>PrecisionLab</span></span>
-        </a>
-        <nav>
-            <a href="#laboratorio">Il Laboratorio</a>
-            <a href="#metodo">Sviluppo</a>
-            <a href="#soluzioni">Soluzioni</a>
-            <a href="#contatti">Contatti</a>
-        </nav>
+    <header class="site-header">
+        <div class="wrap">
+            <a href="/" class="brand" aria-label="SGPrecisionLab, torna alla home">
+                <img src="/assets/img/mark.webp" width="240" height="219" alt="">
+                <span class="brand-text">SG<span>PrecisionLab</span></span>
+            </a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Apri il menu">
+                <span></span><span></span>
+            </button>
+            <nav class="nav" id="nav" aria-label="Navigazione principale">
+                <a href="/#laboratorio">Il Laboratorio</a>
+                <a href="/#ambiti">Ambiti</a>
+                <a href="/#metodo">Sviluppo</a>
+                <a href="/#soluzioni">Per chi</a>
+                <a href="/#faq">FAQ</a>
+                <a href="/#contatti" class="nav-cta">Contatti</a>
+            </nav>
+        </div>
     </header>
 
-    <div class="hero">
-        <div class="hero-inner">
-            <img src="logo.png" alt="SGPrecisionLab" class="hero-logo" onerror="this.style.display='none'">
-            <span class="tag">Avvio Produzione: Inizio 2027 &bull; Made in Italy</span>
-            <h1>Accessori per tiro sportivo, IPSC, ricarica e lunga distanza</h1>
-            <p>Dalle esigenze del campo di gara a soluzioni tecniche concrete: componenti ad alte prestazioni progettati su misura in CAD 3D, stampati con polimeri tecnici e testati al poligono.</p>
-            <a href="#contatti" class="btn">Richiedi Informazioni</a>
-        </div>
-    </div>
+    <main id="contenuto">
 
-    <div class="features-strip">
-        <div class="features-grid">
-            <div class="feat-item"><strong>Progettazione CAD 3D</strong><span>Sviluppo interno su misura</span></div>
-            <div class="feat-item"><strong>Polimeri Tecnici</strong><span>Alta resistenza meccanica e termica</span></div>
-            <div class="feat-item"><strong>Testati al Poligono</strong><span>Affidabilità validata sul campo</span></div>
-            <div class="feat-item"><strong>Tiratori &amp; Armerie</strong><span>Forniture singole e B2B</span></div>
-        </div>
-    </div>
-
-    <section id="laboratorio">
-        <div class="sec-title"><span>Chi Siamo</span><h2>Il Laboratorio</h2></div>
-        <div class="white-box">
-            <p><strong>SGPrecisionLab</strong> nasce dalla passione per il tiro dinamico e dalla volontà di trasformare le reali esigenze del campo di gara in soluzioni tecniche concrete.</p>
-            <p>Come fondatore e progettista, seguo personalmente l'intero ciclo di vita di ogni accessorio, partendo dalla progettazione CAD 3D fino ai test pratici al poligono. Ogni componente viene realizzato internamente tramite stampa 3D di precisione con polimeri ad alte prestazioni, studiati per resistere alle sollecitazioni più intense.</p>
-            <p>Il mio approccio unisce rigore ingegneristico, attenzione maniacale ai dettagli e miglioramento continuo per offrire articoli affidabili, funzionali e progettati su misura per portare la tua performance al livello successivo.</p>
-        </div>
-    </section>
-
-    <section id="metodo">
-        <div class="sec-title"><span>Processo Produttivo</span><h2>Ciclo di Sviluppo</h2></div>
-        <div class="grid-3">
-            <div class="card">
-                <span class="card-badge">FASE 01</span>
-                <h3>Progettazione CAD 3D</h3>
-                <p>Studio ergonomico e strutturale di ogni componente per rispondere a necessità reali riscontrate durante l'attività sportiva e operativa.</p>
+        <section class="hero">
+            <div class="wrap">
+                <div class="hero-copy">
+                    <span class="tag">Avvio produzione: inizio 2027 &middot; Made in Italy</span>
+                    <h1>Accessori per tiro sportivo, <em>IPSC</em>, ricarica e lunga distanza</h1>
+                    <p class="hero-lead">Dalle esigenze del campo di gara a soluzioni tecniche concrete: componenti ad alte prestazioni progettati su misura in CAD 3D, stampati con polimeri tecnici e testati al poligono.</p>
+                    <div class="hero-actions">
+                        <a href="#contatti" class="btn btn-primary">Richiedi informazioni</a>
+                        <a href="#metodo" class="btn btn-ghost">Come lavoriamo</a>
+                    </div>
+                </div>
+                <div class="hero-visual" aria-hidden="true">
+                    <svg class="reticle" viewBox="0 0 400 400" fill="none" stroke="currentColor">
+                        <circle cx="200" cy="200" r="196" stroke-width="1"/>
+                        <g class="spin">
+                            <circle class="ring-accent" cx="200" cy="200" r="172" stroke-width="1" stroke-dasharray="2 10"/>
+                        </g>
+                        <circle cx="200" cy="200" r="148" stroke-width="1" opacity="0.6"/>
+                        <g class="ring-accent" stroke-width="1.5">
+                            <path d="M200 0v34M200 366v34M0 200h34M366 200h34"/>
+                        </g>
+                        <g stroke-width="1" opacity="0.7">
+                            <path d="M61 61l14 14M325 61l-14 14M61 339l14-14M325 339l-14-14"/>
+                        </g>
+                    </svg>
+                    <img src="/assets/img/logo.webp" width="512" height="483" alt="" fetchpriority="high">
+                </div>
             </div>
-            <div class="card">
-                <span class="card-badge">FASE 02</span>
-                <h3>Polimeri ad Alte Prestazioni</h3>
-                <p>Stampa 3D interna di precisione con materiali selezionati per garantire resistenza meccanica, termica e durata alle sollecitazioni più intense.</p>
-            </div>
-            <div class="card">
-                <span class="card-badge">FASE 03</span>
-                <h3>Test Pratici al Poligono</h3>
-                <p>Ogni prototipo viene sottoposto a prove dirette sul campo di gara prima della produzione finale, assicurando affidabilità assoluta.</p>
+        </section>
+
+        <div class="strip">
+            <div class="wrap">
+                <ul>
+                    <li><strong>Progettazione CAD 3D</strong><span>Sviluppo interno su misura</span></li>
+                    <li><strong>Polimeri tecnici</strong><span>Alta resistenza meccanica e termica</span></li>
+                    <li><strong>Testati al poligono</strong><span>Affidabilità validata sul campo</span></li>
+                    <li><strong>Tiratori &amp; armerie</strong><span>Forniture singole e B2B</span></li>
+                </ul>
             </div>
         </div>
-    </section>
 
-    <section id="soluzioni">
-        <div class="sec-title"><span>Destinatari</span><h2>A Chi Ci Rivolgiamo</h2></div>
-        <div class="grid-3">
-            <div class="card">
-                <span class="card-badge">TIRATORI SPORTIVI</span>
-                <h3>Accessori Custom</h3>
-                <p>Migliorie ergonomiche e componenti specifici progettati su misura per ottimizzare l'attrezzatura e migliorare rapidità e precisione in gara.</p>
+        <section class="section" id="laboratorio">
+            <div class="wrap split">
+                <div class="section-head reveal">
+                    <span class="eyebrow">Chi siamo</span>
+                    <h2>Il Laboratorio</h2>
+                </div>
+                <div class="prose reveal" style="--d:.1s">
+                    <p><strong>SGPrecisionLab</strong> nasce dalla passione per il tiro dinamico e dalla volontà di trasformare le reali esigenze del campo di gara in soluzioni tecniche concrete.</p>
+                    <p>Come fondatore e progettista, seguo personalmente l'intero ciclo di vita di ogni accessorio, partendo dalla progettazione CAD 3D fino ai test pratici al poligono. Ogni componente viene realizzato internamente tramite stampa 3D di precisione con polimeri ad alte prestazioni, studiati per resistere alle sollecitazioni più intense.</p>
+                    <p>Il mio approccio unisce rigore ingegneristico, attenzione maniacale ai dettagli e miglioramento continuo, per offrire articoli affidabili, funzionali e progettati su misura per portare la tua performance al livello successivo.</p>
+                    <p class="signature">Progettato, stampato e testato in Italia</p>
+                </div>
             </div>
-            <div class="card">
-                <span class="card-badge">ARMERIE &amp; AZIENDE</span>
-                <h3>Collaborazioni B2B</h3>
-                <p>Sviluppo di prototipi, piccole serie produttive e soluzioni tecniche personalizzate per armerie, preparatori e realtà del settore.</p>
+        </section>
+
+        <section class="section alt" id="ambiti">
+            <div class="wrap">
+                <div class="section-head reveal">
+                    <span class="eyebrow">Ambiti di lavoro</span>
+                    <h2>Dove fa la differenza</h2>
+                    <p>Quattro aree in cui un componente progettato bene si sente subito, in gara e in allenamento.</p>
+                </div>
+                <div class="grid grid-4 reveal" style="--d:.1s">
+                    <article class="card">
+                        <svg class="card-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="16" cy="16" r="10"/><circle cx="16" cy="16" r="3"/><path d="M16 2v7M16 23v7M2 16h7M23 16h7"/></svg>
+                        <h3>Tiro dinamico e IPSC</h3>
+                        <p>Accessori pensati per l'attrezzatura da gara: ergonomia, rapidità di gestione e affidabilità stage dopo stage.</p>
+                    </article>
+                    <article class="card">
+                        <svg class="card-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 27h22M9 27V13h14v14M12 13V6h8v7M16 6V3M9 19h14"/></svg>
+                        <h3>Ricarica</h3>
+                        <p>Soluzioni per organizzare il banco e rendere più ordinato e ripetibile il lavoro di ricarica.</p>
+                    </article>
+                    <article class="card">
+                        <svg class="card-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 24l8-12 5 7 4-5 9 10H3z"/><circle cx="23" cy="8" r="2.5"/></svg>
+                        <h3>Lunga distanza</h3>
+                        <p>Accessori di supporto per il tiro di precisione, dove contano stabilità e ripetibilità.</p>
+                    </article>
+                    <article class="card">
+                        <svg class="card-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M16 3l11 6.5v13L16 29 5 22.5v-13L16 3z"/><path d="M5 9.5L16 16l11-6.5M16 16v13"/></svg>
+                        <h3>Su misura</h3>
+                        <p>Hai un'esigenza specifica? Partiamo dal tuo problema e sviluppiamo il componente dedicato.</p>
+                    </article>
+                </div>
+                <p class="note reveal">I primi accessori saranno disponibili con l'avvio della produzione, a inizio 2027. Nel frattempo puoi seguire prototipi e test sui nostri <a href="#contatti">canali ufficiali</a>.</p>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <section id="contatti">
-        <div class="sec-title"><span>Contatti Diretti</span><h2>Parla con il Lab</h2></div>
-        <div class="white-box">
-            <div class="contact-grid">
-                <div>
-                    <h3 style="margin-bottom:0.6rem; color:#111315; font-size:1.5rem;">Canali Ufficiali</h3>
-                    <p style="color:#4b5563; font-size:0.95rem; margin-bottom:1.2rem;">Seguici sui nostri profili per vedere i prototipi e i test sul campo, oppure scrivici direttamente.</p>
-                    
-                    <a href="mailto:sgprecisionlab@gmail.com" class="channel-card">
-                        <div class="channel-icon">
-                            <svg viewBox="0 0 24 24"><path fill="#EA4335" d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></svg>
-                        </div>
-                        <div class="channel-info"><strong>Gmail Diretta</strong><span>sgprecisionlab@gmail.com</span></div>
-                    </a>
+        <section class="section" id="metodo">
+            <div class="wrap">
+                <div class="section-head reveal">
+                    <span class="eyebrow">Processo produttivo</span>
+                    <h2>Ciclo di sviluppo</h2>
+                    <p>Ogni accessorio segue lo stesso percorso, dal problema reale al pezzo finito.</p>
+                </div>
+                <ol class="steps">
+                    <li class="step reveal">
+                        <span class="step-n" aria-hidden="true">01</span>
+                        <h3>Esigenza dal campo</h3>
+                        <p>Si parte da una necessità reale, riscontrata in gara, in allenamento o al banco di ricarica.</p>
+                    </li>
+                    <li class="step reveal" style="--d:.08s">
+                        <span class="step-n" aria-hidden="true">02</span>
+                        <h3>Progettazione CAD 3D</h3>
+                        <p>Studio ergonomico e strutturale di ogni componente, sviluppato internamente e su misura.</p>
+                    </li>
+                    <li class="step reveal" style="--d:.16s">
+                        <span class="step-n" aria-hidden="true">03</span>
+                        <h3>Stampa con polimeri tecnici</h3>
+                        <p>Stampa 3D interna di precisione con materiali selezionati per resistenza meccanica, termica e durata.</p>
+                    </li>
+                    <li class="step reveal" style="--d:.24s">
+                        <span class="step-n" aria-hidden="true">04</span>
+                        <h3>Test al poligono</h3>
+                        <p>Ogni prototipo viene provato sul campo prima della produzione finale. Se non convince, si torna al CAD.</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
 
-                    <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="channel-card">
-                        <div class="channel-icon">
-                            <svg viewBox="0 0 24 24"><path fill="#E1306C" d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-                        </div>
-                        <div class="channel-info"><strong>Instagram</strong><span>@sgprecisionlab</span></div>
-                    </a>
+        <section class="section alt" id="soluzioni">
+            <div class="wrap">
+                <div class="section-head reveal">
+                    <span class="eyebrow">Destinatari</span>
+                    <h2>A chi ci rivolgiamo</h2>
+                </div>
+                <div class="grid grid-2 reveal" style="--d:.1s">
+                    <article class="card card-lg">
+                        <span class="card-label">Tiratori sportivi</span>
+                        <h3>Accessori custom</h3>
+                        <p>Migliorie ergonomiche e componenti specifici, progettati su misura per ottimizzare l'attrezzatura e migliorare rapidità e precisione in gara.</p>
+                        <ul>
+                            <li>Progetto dedicato alla tua attrezzatura</li>
+                            <li>Fornitura anche di un singolo pezzo</li>
+                            <li>Prototipi validati al poligono</li>
+                        </ul>
+                        <a class="link" href="#contatti" data-prefill="Tiratore sportivo">Raccontaci la tua esigenza
+                            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg>
+                        </a>
+                    </article>
+                    <article class="card card-lg">
+                        <span class="card-label">Armerie &amp; aziende</span>
+                        <h3>Collaborazioni B2B</h3>
+                        <p>Sviluppo di prototipi, piccole serie produttive e soluzioni tecniche personalizzate per armerie, preparatori e realtà del settore.</p>
+                        <ul>
+                            <li>Prototipazione da un'idea o da un'esigenza</li>
+                            <li>Piccole serie produttive</li>
+                            <li>Soluzioni tecniche personalizzate</li>
+                        </ul>
+                        <a class="link" href="#contatti" data-prefill="Armeria o azienda">Proponi una collaborazione
+                            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg>
+                        </a>
+                    </article>
+                </div>
+            </div>
+        </section>
 
-                    <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="channel-card">
-                        <div class="channel-icon">
-                            <svg viewBox="0 0 24 24"><path fill="#1877F2" d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-                        </div>
-                        <div class="channel-info"><strong>Facebook</strong><span>SGPrecisionLab</span></div>
-                    </a>
+        <section class="section" id="faq">
+            <div class="wrap split">
+                <div class="section-head reveal">
+                    <span class="eyebrow">Domande frequenti</span>
+                    <h2>In breve</h2>
+                </div>
+                <div class="faq reveal" style="--d:.1s">
+                    <details>
+                        <summary>Quando saranno disponibili i prodotti?</summary>
+                        <p>L'avvio della produzione è previsto per l'inizio del 2027. Fino ad allora puoi seguire prototipi e test sui nostri canali social, oppure scriverci per restare aggiornato.</p>
+                    </details>
+                    <details>
+                        <summary>Posso richiedere un accessorio su misura?</summary>
+                        <p>Sì. Descrivi la tua esigenza dal modulo contatti o via e-mail: valutiamo la fattibilità e ti rispondiamo con una proposta.</p>
+                    </details>
+                    <details>
+                        <summary>Lavorate anche con armerie e aziende?</summary>
+                        <p>Sì. Sviluppiamo prototipi, piccole serie produttive e soluzioni tecniche personalizzate per armerie, preparatori e realtà del settore.</p>
+                    </details>
+                    <details>
+                        <summary>Con quali materiali sono realizzati gli accessori?</summary>
+                        <p>Con polimeri tecnici ad alte prestazioni, selezionati in base alle sollecitazioni meccaniche e termiche che il componente deve sopportare.</p>
+                    </details>
+                    <details>
+                        <summary>Come vengono testati?</summary>
+                        <p>Ogni prototipo viene provato direttamente al poligono e sul campo di gara prima di passare alla produzione finale.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <section class="section alt" id="contatti">
+            <div class="wrap contact">
+                <div class="reveal">
+                    <div class="section-head" style="margin-bottom:0">
+                        <span class="eyebrow">Contatti diretti</span>
+                        <h2>Parla con il Lab</h2>
+                        <p>Seguici sui nostri profili per vedere i prototipi e i test sul campo, oppure scrivici direttamente.</p>
+                    </div>
+                    <div class="channels">
+                        <a href="mailto:sgprecisionlab@gmail.com" class="channel">
+                            <span class="channel-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.5 6.5L12 13l8.5-6.5"/></svg></span>
+                            <span><strong>E-mail</strong><span>sgprecisionlab@gmail.com</span></span>
+                        </a>
+                        <a href="https://www.instagram.com/sgprecisionlab/" target="_blank" rel="noopener noreferrer" class="channel">
+                            <span class="channel-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="0.6" fill="currentColor"/></svg></span>
+                            <span><strong>Instagram</strong><span>@sgprecisionlab</span></span>
+                        </a>
+                        <a href="https://www.facebook.com/sgprecisionlab" target="_blank" rel="noopener noreferrer" class="channel">
+                            <span class="channel-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M13 21v-8h2.6l.4-3H13V8.4c0-.9.3-1.4 1.5-1.4H16V4.3c-.4 0-1.2-.1-2.1-.1-2.2 0-3.6 1.300-3.600 3.700V10H8v3h2.300v8"/></svg></span>
+                            <span><strong>Facebook</strong><span>SGPrecisionLab</span></span>
+                        </a>
+                    </div>
                 </div>
 
-                <form action="mailto:sgprecisionlab@gmail.com" method="post" enctype="text/plain">
-                    <h3 style="color:#111315; font-size:1.3rem;">Invia un Messaggio</h3>
-                    <input type="text" name="Nome" placeholder="Il tuo Nome o Nome Armeria" required>
-                    <input type="email" name="Email" placeholder="La tua Email" required>
-                    <textarea name="Messaggio" rows="4" placeholder="Descrivi la tua richiesta o il componente di cui hai bisogno..." required></textarea>
-                    <button type="submit" class="btn">Invia Richiesta</button>
+                <form class="form reveal" style="--d:.1s" action="https://formsubmit.co/sgprecisionlab@gmail.com" method="post"
+                      data-contact-form data-endpoint="https://formsubmit.co/ajax/sgprecisionlab@gmail.com" data-mail="sgprecisionlab@gmail.com">
+                    <h3>Invia un messaggio</h3>
+                    <input type="hidden" name="_subject" value="Nuova richiesta dal sito SGPrecisionLab">
+                    <input type="hidden" name="_template" value="table">
+                    <input type="hidden" name="_captcha" value="false">
+                    <input type="hidden" name="_next" value="https://www.sgprecisionlab.it/grazie">
+                    <div class="hp" aria-hidden="true">
+                        <label for="f-honey">Non compilare questo campo</label>
+                        <input type="text" id="f-honey" name="_honey" tabindex="-1" autocomplete="off">
+                    </div>
+                    <div class="field-row">
+                        <div class="field">
+                            <label for="f-nome">Nome o armeria</label>
+                            <input type="text" id="f-nome" name="Nome" autocomplete="name" placeholder="Mario Rossi" required>
+                        </div>
+                        <div class="field">
+                            <label for="f-email">E-mail</label>
+                            <input type="email" id="f-email" name="email" autocomplete="email" placeholder="nome@esempio.it" required>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label for="f-tipo">Tipo di richiesta</label>
+                        <select id="f-tipo" name="Tipo di richiesta">
+                            <option>Tiratore sportivo</option>
+                            <option>Armeria o azienda</option>
+                            <option>Altro</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="f-msg">Messaggio</label>
+                        <textarea id="f-msg" name="Messaggio" rows="5" placeholder="Descrivi la tua richiesta o il componente di cui hai bisogno…" required></textarea>
+                    </div>
+                    <div class="form-status" role="status" aria-live="polite"></div>
+                    <div class="form-foot">
+                        <small>Inviando il messaggio dichiari di aver letto l'<a href="/privacy">informativa privacy</a>.</small>
+                        <button type="submit" class="btn btn-primary">Invia richiesta</button>
+                    </div>
                 </form>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <footer>
-        <p style="color:#ffffff; font-weight:600; margin-bottom:0.4rem;">SGPrecisionLab</p>
-        <p>P.IVA: 04401110244 &bull; E-mail: sgprecisionlab@gmail.com</p>
-        <p style="margin-top:0.8rem; font-size:0.78rem;">&copy; 2026 SGPrecisionLab. Tutti i diritti riservati.</p>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <div class="footer-top">
+                <div>
+                    <a href="/" class="brand" aria-label="SGPrecisionLab, torna alla home">
+                        <img src="/assets/img/mark.webp" width="240" height="219" alt="" loading="lazy">
+                        <span class="brand-text">SG<span>PrecisionLab</span></span>
+                    </a>
+                    <p>Progettazione CAD 3D e stampa 3D tecnica per il tiro dinamico sportivo.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Sito</h4>
+                    <ul>
+                        <li><a href="/#laboratorio">Il Laboratorio</a></li>
+                        <li><a href="/#ambiti">Ambiti</a></li>
+                        <li><a href="/#metodo">Sviluppo</a></li>
+                        <li><a href="/#faq">FAQ</a></li>
+                        <li><a href="/privacy">Privacy e cookie</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contatti</h4>
+                    <ul>
+                        <li><a href="mailto:sgprecisionlab@gmail.com">sgprecisionlab@gmail.com</a></li>
+                        <li><a href="https://www.instagram.com/sgprecisionlab/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+                        <li><a href="https://www.facebook.com/sgprecisionlab" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; 2026 SGPrecisionLab &middot; P.IVA 04401110244</span>
+                <span>Tutti i diritti riservati</span>
+            </div>
+        </div>
     </footer>
 
+    <script src="/assets/js/main.js" defer></script>
 </body>
 </html>
